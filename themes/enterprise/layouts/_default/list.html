@@ -1,4 +1,68 @@
 {{ define "main" }}
+{{ $isProducts := in .RelPermalink "/products/" }}
+{{ if $isProducts }}
+<!-- PRODUCTS-SECTION-TEMPLATE -->
+<section class="page-header">
+  <div class="container">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+  </div>
+</section>
+
+{{ $products := where .Site.RegularPages "Type" "products" }}
+{{ $categories := slice }}
+{{ range $products }}
+  {{ $cat := .Params.category }}
+  {{ if not (in $categories $cat) }}
+    {{ $categories = $categories | append $cat }}
+  {{ end }}
+{{ end }}
+
+<section class="section">
+  <div class="container">
+    <div class="products-layout">
+      <aside class="products-sidebar">
+        <h3 class="sidebar-title">产品分类</h3>
+        <ul class="category-list" id="categoryList">
+          <li>
+            <a href="#" class="category-link active" data-category="all">
+              全部分类
+              <span class="cat-count">{{ len $products }}</span>
+            </a>
+          </li>
+          {{ range $categories }}
+          {{ $count := len (where $products "Params.category" .) }}
+          <li>
+            <a href="#" class="category-link" data-category="{{ . }}">
+              {{ . }}
+              <span class="cat-count">{{ $count }}</span>
+            </a>
+          </li>
+          {{ end }}
+        </ul>
+      </aside>
+
+      <div class="products-main">
+        <div class="products-grid" id="productsGrid">
+          {{ range $products.ByDate.Reverse }}
+          <div class="product-card" data-category="{{ .Params.category }}">
+            <a href="{{ .RelPermalink }}" class="product-card-link">
+              <div class="product-icon">{{ .Params.icon | default "📦" }}</div>
+              <h3 class="product-title">{{ .Title }}</h3>
+              <p class="product-desc">{{ .Description }}</p>
+              <div class="product-meta">
+                <span class="product-category-tag">{{ .Params.category }}</span>
+              </div>
+            </a>
+          </div>
+          {{ end }}
+        </div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+  </div>
+</section>
+{{ else }}
 <section class="page-header">
   <div class="container">
     <h1>{{ .Title }}</h1>
@@ -26,4 +90,5 @@
     {{ end }}
   </div>
 </section>
+{{ end }}
 {{ end }}
