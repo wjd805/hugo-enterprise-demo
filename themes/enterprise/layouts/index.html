@@ -1,0 +1,148 @@
+{{ define "main" }}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>{{ .Site.Params.hero_title }}</h1>
+      <p class="hero-subtitle">{{ .Site.Params.hero_subtitle }}</p>
+      <div class="hero-actions">
+        <a href="{{ .Site.Params.hero_cta_link }}" class="btn btn-primary btn-lg">{{ .Site.Params.hero_cta }}</a>
+        <a href="/{{ .Site.Language.Lang }}/contact/" class="btn btn-outline btn-lg">联系我们</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="section features">
+  <div class="container">
+    <h2 class="section-title">为什么选择我们</h2>
+    <p class="section-subtitle">十年行业经验，数百家企业信赖</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <h3>技术领先</h3>
+        <p>采用最前沿的技术架构，确保系统性能与扩展性达到行业领先水平</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>安全可靠</h3>
+        <p>多重安全防护机制，通过ISO 27001认证，保障企业数据安全</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💡</div>
+        <h3>定制方案</h3>
+        <p>深度理解企业需求，提供量身定制的数字化转型解决方案</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>全程服务</h3>
+        <p>从咨询到实施到运维，7×24小时专业技术支持团队全程陪伴</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="section stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-number">500+</span>
+        <span class="stat-label">服务企业</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">98%</span>
+        <span class="stat-label">客户满意度</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">10+</span>
+        <span class="stat-label">行业经验</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">50+</span>
+        <span class="stat-label">技术专家</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Preview -->
+<section class="section services-preview">
+  <div class="container">
+    <h2 class="section-title">核心服务</h2>
+    <p class="section-subtitle">全方位数字化解决方案</p>
+    <div class="services-grid">
+      {{ range first 3 (where .Site.RegularPages "Section" "services") }}
+      <div class="service-card">
+        <h3>{{ .Title }}</h3>
+        <p>{{ .Description | truncate 120 }}</p>
+        <a href="{{ .RelPermalink }}" class="btn btn-sm">了解更多 →</a>
+      </div>
+      {{ end }}
+    </div>
+    <div class="text-center mt-3">
+      <a href="/{{ .Site.Language.Lang }}/services/" class="btn btn-primary">查看全部服务</a>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section testimonials">
+  <div class="container">
+    <h2 class="section-title">客户评价</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-text">"星辰科技的数字化转型方案让我们的运营效率提升了60%，数据决策能力大幅增强。"</div>
+        <div class="testimonial-author">
+          <strong>张总</strong>
+          <span>某某集团 CIO</span>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-text">"专业、高效、可靠。从需求分析到系统上线仅用了3个月，远超预期。"</div>
+        <div class="testimonial-author">
+          <strong>李总</strong>
+          <span>某某科技 CEO</span>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-text">"售后支持非常到位，有任何问题技术团队都能快速响应解决，让我们很放心。"</div>
+        <div class="testimonial-author">
+          <strong>王总</strong>
+          <span>某某制造 技术总监</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Blog Preview -->
+<section class="section blog-preview">
+  <div class="container">
+    <h2 class="section-title">最新动态</h2>
+    <div class="blog-grid">
+      {{ range first 3 (where .Site.RegularPages "Section" "blog") }}
+      <article class="blog-card">
+        <div class="blog-date">{{ .Date.Format "2006-01-02" }}</div>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p>{{ .Description | truncate 100 }}</p>
+        <a href="{{ .RelPermalink }}" class="read-more">阅读全文 →</a>
+      </article>
+      {{ end }}
+    </div>
+    <div class="text-center mt-3">
+      <a href="/{{ .Site.Language.Lang }}/blog/" class="btn btn-primary">查看全部文章</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section cta">
+  <div class="container">
+    <h2>准备好开始数字化转型了吗？</h2>
+    <p>立即联系我们，获取免费咨询和方案评估</p>
+    <a href="/{{ .Site.Language.Lang }}/contact/" class="btn btn-primary btn-lg">立即咨询</a>
+  </div>
+</section>
+{{ end }}

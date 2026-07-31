@@ -1,0 +1,73 @@
+baseURL = "https://example.com/"
+locale = "zh-CN"
+title = "星辰科技 | StarVision Tech"
+theme = "enterprise"
+defaultContentLanguage = "zh"
+enableRobotsTXT = true
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[params]
+  description = "星辰科技 — 致力于为企业提供数字化转型解决方案"
+  company = "星辰科技有限公司"
+  email = "contact@starvision.tech"
+  phone = "+86 400-888-8888"
+  address = "北京市海淀区中关村科技园A座"
+  copyright = "© 2025 星辰科技有限公司 All Rights Reserved"
+
+  # 首页横幅
+  hero_title = "数字驱动未来"
+  hero_subtitle = "星辰科技致力于为企业提供全方位的数字化转型解决方案，助力企业迈向智能化时代"
+  hero_cta = "了解我们的服务"
+  hero_cta_link = "/zh/services/"
+
+  # 社交媒体
+  [params.social]
+    wechat = "StarVisionTech"
+    linkedin = "starvision-tech"
+    twitter = "@starvision"
+
+[menu]
+  [[menu.main]]
+    identifier = "home"
+    name = "首页"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    identifier = "about"
+    name = "关于我们"
+    url = "/zh/about/"
+    weight = 2
+  [[menu.main]]
+    identifier = "services"
+    name = "服务"
+    url = "/zh/services/"
+    weight = 3
+  [[menu.main]]
+    identifier = "products"
+    name = "产品"
+    url = "/zh/products/"
+    weight = 4
+  [[menu.main]]
+    identifier = "blog"
+    name = "博客"
+    url = "/zh/blog/"
+    weight = 5
+  [[menu.main]]
+    identifier = "contact"
+    name = "联系我们"
+    url = "/zh/contact/"
+    weight = 6
+
+[Languages]
+  [Languages.zh]
+    locale = "zh-CN"
+    label = "中文"
+    weight = 1
+  [Languages.en]
+    locale = "en-US"
+    label = "English"
+    weight = 2

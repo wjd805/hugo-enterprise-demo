@@ -1,0 +1,29 @@
+{{ define "main" }}
+<section class="page-header">
+  <div class="container">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+  </div>
+</section>
+<section class="section page-content">
+  <div class="container">
+    {{ with .Content }}
+    <div class="content-body">
+      {{ . }}
+    </div>
+    {{ end }}
+    {{ if .Pages }}
+    <div class="list-grid"{{ with .Content }} style="margin-top: 3rem;"{{ end }}>
+      {{ range .Pages.ByDate.Reverse }}
+      <article class="list-card">
+        {{ if .Date }}<div class="list-date">{{ .Date.Format "2006-01-02" }}</div>{{ end }}
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ with .Description }}<p>{{ . | truncate 150 }}</p>{{ end }}
+        <a href="{{ .RelPermalink }}" class="read-more">查看详情 →</a>
+      </article>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
